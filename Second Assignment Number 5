@@ -1,0 +1,58 @@
+def create_account(name, initial_balance):
+    account = {
+        "name": name,
+        "balance": initial_balance,
+        "history": []
+    }
+    return account
+
+
+def perform_transaction(account, amount, transaction_type, date):
+    if transaction_type == "deposit":
+        account["balance"] += amount
+        account["history"].append((date, "deposit", amount))
+        print(f"Deposited {amount}. New balance: {account['balance']}")
+
+    elif transaction_type == "withdraw":
+        if amount > account["balance"]:
+            print(f"Transaction declined: insufficient funds. Balance: {account['balance']}")
+        else:
+            account["balance"] -= amount
+            account["history"].append((date, "withdraw", amount))
+            print(f"Withdrew {amount}. New balance: {account['balance']}")
+    else:
+        print("Invalid transaction type.")
+
+
+def show_transaction_history(account):
+    print(f"""Transaction History for {account['name']}:""")
+    for date, t_type, amount in account["history"]:
+        print(f"  {date} | {t_type.upper():<10} | {amount}")
+
+
+def monthly_summary(account):
+    total_deposits = 0
+    total_withdrawals = 0
+
+    for date, t_type, amount in account["history"]:
+        if t_type == "deposit":
+            total_deposits += amount
+        elif t_type == "withdraw":
+            total_withdrawals += amount
+
+    print(f"""Monthly Summary for {account['name']}:""")
+    print(f"  Total Deposits    : {total_deposits}")
+    print(f"  Total Withdrawals : {total_withdrawals}")
+    print(f"  Final Balance     : {account['balance']}")
+
+
+phillip_account = create_account("Philip Egbuna", 50050)
+
+perform_transaction(phillip_account, 15000, "deposit", "01/06/2026")
+perform_transaction(phillip_account, 8000, "withdraw", "03/06/2026")
+perform_transaction(phillip_account, 70000, "withdraw", "05/06/2026")  # should be declined
+perform_transaction(phillip_account, 20000, "deposit", "10/06/2026")
+perform_transaction(phillip_account, 12000, "withdraw", "15/06/2026")
+
+show_transaction_history(phillip_account)
+monthly_summary(phillip_account)
